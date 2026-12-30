@@ -1,4 +1,4 @@
-# Workout Tracker
+# Athly
 
 ## Motivation
 
