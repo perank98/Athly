@@ -1,0 +1,17 @@
+CREATE TABLE users (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE strength_exercises (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    date DATE NOT NULL DEFAULT CURRENT_DATE,
+    workout_id INTEGER NOT NULL,
+    exercise TEXT NOT NULL,
+    sets INTEGER NOT NULL CHECK (sets > 0),
+    reps INTEGER NOT NULL CHECK (reps > 0),
+    weight NUMERIC CHECK (weight >= 0),
+    rpe NUMERIC CHECK (rpe BETWEEN 1 AND 10),
+    user_id INTEGER NOT NULL REFERENCES users(id)
+);
